@@ -1,0 +1,28 @@
+name: CI
+
+# Builds and audits every change (including Dependabot update PRs), and re-audits
+# weekly so new advisories against the locked versions are caught without a push.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Fails on high or critical advisories in any installed package (dev tools included).
+      - run: npm audit --audit-level=high
