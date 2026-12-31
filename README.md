@@ -10,6 +10,10 @@ npm run dev      # http://localhost:5173
 npm run build    # production build in dist/
 ```
 
+## Dependency updates
+
+Dependabot (`.github/dependabot.yml`) opens update PRs every Monday: npm minor and patch updates are grouped into runtime libraries and build tools, and each major version comes as its own PR. `.github/workflows/ci.yml` builds the site and runs `npm audit --audit-level=high` on every PR and push to `main`, and again every Monday, so a new advisory fails CI even when nothing was pushed. Check the site after merging an update, since a new library version can change behaviour.
+
 ## Deploy
 
 Every push to `main` builds the site and publishes it to GitHub Pages via `.github/workflows/deploy.yml`.

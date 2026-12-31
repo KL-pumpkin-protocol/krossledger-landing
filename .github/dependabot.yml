@@ -1,0 +1,29 @@
+# Automatic dependency update checks. Each update PR is built and audited by
+# .github/workflows/ci.yml before it can be merged.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      # Runtime libraries the shipped site depends on (network SDK, React, UI).
+      runtime:
+        dependency-type: production
+        update-types: [minor, patch]
+      # Build tooling (vite, plugins, tailwind): dev machine / CI only.
+      build-tools:
+        dependency-type: development
+        update-types: [minor, patch]
+    # Major versions arrive as separate PRs so behaviour changes are reviewed one at a time.
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ['*']
