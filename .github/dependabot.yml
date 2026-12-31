@@ -8,8 +8,23 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    # vite and its React plugin must move to a new major together (plugin-react 6
+    # needs vite 8), so their majors wait for a planned upgrade. Minor and patch
+    # updates still come in the build-tools group, and the weekly npm audit in
+    # ci.yml still fails if an advisory is only fixed in a new major.
+    ignore:
+      - dependency-name: vite
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@vitejs/plugin-react'
+        update-types: ['version-update:semver-major']
     groups:
-      # Runtime libraries the shipped site depends on (network SDK, React, UI).
+      # React, react-dom and framer-motion declare each other's major versions as
+      # peers, so every update to them (majors included) comes as one PR.
+      # Listed first: a dependency joins the first group it matches.
+      react:
+        patterns: [react, react-dom, framer-motion]
+        update-types: [major, minor, patch]
+      # Runtime libraries the shipped site depends on (network SDK, UI).
       runtime:
         dependency-type: production
         update-types: [minor, patch]
@@ -17,7 +32,7 @@ updates:
       build-tools:
         dependency-type: development
         update-types: [minor, patch]
-    # Major versions arrive as separate PRs so behaviour changes are reviewed one at a time.
+    # Other major versions arrive as separate PRs so behaviour changes are reviewed one at a time.
 
   - package-ecosystem: github-actions
     directory: /

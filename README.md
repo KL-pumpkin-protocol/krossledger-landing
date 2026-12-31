@@ -12,7 +12,7 @@ npm run build    # production build in dist/
 
 ## Dependency updates
 
-Dependabot (`.github/dependabot.yml`) opens update PRs every Monday: npm minor and patch updates are grouped into runtime libraries and build tools, and each major version comes as its own PR. `.github/workflows/ci.yml` builds the site and runs `npm audit --audit-level=high` on every PR and push to `main`, and again every Monday, so a new advisory fails CI even when nothing was pushed. Check the site after merging an update, since a new library version can change behaviour.
+Dependabot (`.github/dependabot.yml`) opens update PRs every Monday: React, react-dom and framer-motion are updated together in one PR (majors included, since they depend on each other's versions); other npm minor and patch updates are grouped into runtime libraries and build tools, and other major versions come as their own PR. Major versions of vite and `@vitejs/plugin-react` are not proposed: they have to move together (plugin-react 6 needs vite 8), so that upgrade is planned by hand. `.github/workflows/ci.yml` builds the site and runs `npm audit --audit-level=high` on every PR and push to `main`, and again every Monday, so a new advisory fails CI even when nothing was pushed. Check the site after merging an update, since a new library version can change behaviour.
 
 ## Deploy
 
